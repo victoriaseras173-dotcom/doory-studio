@@ -1,0 +1,215 @@
+.dock {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 28px);
+  pointer-events: none;
+}
+.promptBar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(480px, 86vw);
+  padding: 6px 10px 6px 14px;
+  border: 1px solid var(--ed-border);
+  border-radius: 12px;
+  background: var(--ed-surface);
+  color: var(--ed-text);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+}
+.promptInput {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ed-text);
+  font: 500 13px / 1.4 var(--font-sans);
+}
+.promptInput::placeholder {
+  color: var(--ed-text-dim);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  justify-content: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.capsule {
+  pointer-events: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 5px;
+  border: 1px solid var(--ed-border);
+  border-radius: 14px;
+  background: var(--ed-surface);
+  color: var(--ed-text);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.14);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ed-text-dim);
+  cursor: pointer;
+  transition: background var(--ed-dur), color var(--ed-dur);
+}
+.btn:hover:not(:disabled) {
+  background: var(--ed-surface-3);
+  color: var(--ed-text);
+}
+.btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.btnActive {
+  background: #ffffff;
+  color: #111111;
+}
+.btnActive:hover:not(:disabled) {
+  background: #f4f4f5;
+  color: #111111;
+}
+.zoomInputWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 30px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: var(--ed-surface-3);
+  color: var(--ed-text);
+  font: 600 var(--text-xs) / 1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.zoomInput {
+  width: 34px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ed-text);
+  font: inherit;
+  text-align: right;
+  caret-color: #ffffff;
+  outline: none;
+  box-shadow: none;
+}
+.zoomInput:focus,
+.zoomInput:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.zoomInput::selection {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+.zoomSuffix {
+  color: var(--ed-text-dim);
+  margin-left: 1px;
+  user-select: none;
+}
+.btnWide {
+  width: auto;
+  padding: 0 6px;
+  gap: 2px;
+}
+.sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 3px;
+  background: var(--ed-border);
+}
+.zoomPct {
+  width: 60px;
+  height: 30px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ed-text);
+  font: 600 12px / 1 var(--font-sans);
+  cursor: pointer;
+}
+.zoomPct:hover {
+  background: var(--ed-surface-3);
+}
+.pageRatio {
+  min-width: 26px;
+  padding: 0 3px;
+  text-align: center;
+  color: var(--ed-text);
+  font: 600 11px / 1 var(--font-sans);
+}
+.splitWrap {
+  display: inline-flex;
+  align-items: center;
+}
+.splitArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ed-text-dim);
+  cursor: pointer;
+}
+.splitArrow:hover {
+  background: var(--ed-surface-3);
+  color: var(--ed-text);
+}
+.shapeGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 34px);
+  gap: 4px;
+  padding: 6px;
+}
+.shapeGridBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ed-text);
+  cursor: pointer;
+}
+.shapeGridBtn:hover {
+  background: var(--ed-surface-3);
+}
+.shapeGridBtnActive {
+  background: var(--ed-surface-3);
+  color: #ffffff;
+}
+@media (max-width: 900px) {
+  .dock {
+    display: none;
+  }
+}

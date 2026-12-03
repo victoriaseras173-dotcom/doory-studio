@@ -1,0 +1,324 @@
+.slot {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.header {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 4px);
+  width: max-content;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  cursor: grab;
+  user-select: none;
+}
+.header:active {
+  cursor: grabbing;
+}
+
+.lead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 2px 4px 2px 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: #a1a1aa;
+  font: 500 11px / 1.2 var(--font-sans);
+  cursor: pointer;
+}
+.name:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f4f5;
+}
+.name:disabled {
+  cursor: default;
+}
+.name:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: var(--color-bg-muted);
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+[data-active] .count {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+[data-active] .name {
+  color: #3b82f6;
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.size {
+  padding: 3px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: 500 var(--text-xs) / 1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sizeButton {
+  cursor: pointer;
+}
+.sizeButton:hover,
+.sizeButton[aria-expanded='true'] {
+  background: var(--color-bg-muted);
+  color: var(--color-text);
+}
+.sizeButton:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.nameInput {
+  height: 22px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(59, 130, 246, 0.22);
+  color: #ffffff;
+  font: 500 var(--text-xs) / 1 var(--font-sans);
+  outline: none;
+  box-shadow: none;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: 1px;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+.slot:hover .actions,
+.slot:focus-within .actions,
+[data-active] .actions {
+  opacity: 1;
+}
+@media (hover: none) {
+  .actions {
+    opacity: 1;
+  }
+}
+
+/* A page without a time shows its clock only where the page's other controls show. */
+.time[data-unset] {
+  opacity: 0;
+}
+.slot:hover .time,
+.slot:focus-within .time,
+[data-active] .time {
+  opacity: 1;
+}
+@media (hover: none) {
+  .time {
+    opacity: 1;
+  }
+}
+
+.artboard {
+  position: relative;
+  z-index: 1;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-artboard);
+  outline: 1.5px solid transparent;
+  transition: outline-color var(--duration-base) var(--ease-out);
+  user-select: none;
+}
+[data-active] .artboard {
+  outline-color: #3b82f6;
+}
+
+.snapshot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: fade-in var(--duration-base) var(--ease-out);
+}
+
+.host {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.skeleton {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: var(--space-6);
+  color: var(--color-text-subtle);
+  font: 500 var(--text-sm) / 1.5 var(--font-sans);
+  text-align: center;
+  pointer-events: none;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.header[hidden] {
+  display: none;
+}
+
+.resizeHandle {
+  position: absolute;
+  z-index: 6;
+}
+
+.borderDrag {
+  position: absolute;
+  z-index: 5;
+  cursor: grab;
+}
+.borderDrag:active {
+  cursor: grabbing;
+}
+.borderDrag_n {
+  top: -6px;
+  left: 10px;
+  right: 10px;
+  height: 10px;
+}
+.borderDrag_s {
+  bottom: -6px;
+  left: 10px;
+  right: 10px;
+  height: 10px;
+}
+.borderDrag_w {
+  left: -6px;
+  top: 10px;
+  bottom: 10px;
+  width: 10px;
+}
+.borderDrag_e {
+  right: -6px;
+  top: 10px;
+  bottom: 10px;
+  width: 10px;
+}
+
+.handle_nw,
+.handle_ne,
+.handle_sw,
+.handle_se {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: #ffffff;
+  border: 1.5px solid #3b82f6;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.handle_nw {
+  top: -5px;
+  left: -5px;
+  cursor: nwse-resize;
+}
+.handle_ne {
+  top: -5px;
+  right: -5px;
+  cursor: nesw-resize;
+}
+.handle_sw {
+  bottom: -5px;
+  left: -5px;
+  cursor: nesw-resize;
+}
+.handle_se {
+  bottom: -5px;
+  right: -5px;
+  cursor: nwse-resize;
+}
+
+.handle_n,
+.handle_s {
+  left: 8px;
+  right: 8px;
+  height: 6px;
+  cursor: ns-resize;
+}
+.handle_n {
+  top: -3px;
+}
+.handle_s {
+  bottom: -3px;
+}
+
+.handle_w,
+.handle_e {
+  top: 8px;
+  bottom: 8px;
+  width: 6px;
+  cursor: ew-resize;
+}
+.handle_w {
+  left: -3px;
+}
+.handle_e {
+  right: -3px;
+}
+
+.resizeBadge {
+  position: absolute;
+  left: 50%;
+  bottom: -26px;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #3b82f6;
+  color: #ffffff;
+  font: 600 11px / 1.2 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 8;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}

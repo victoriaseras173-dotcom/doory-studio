@@ -1,0 +1,65 @@
+.workspace {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background-color: #1e1e1e;
+  overflow: hidden;
+}
+
+.workspace[data-grid='true'] {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.scroller {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  touch-action: none;
+  cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4.5%203.5L19.5%2011.5L12.5%2013.5L9.5%2020.5L4.5%203.5Z%22%20fill%3D%22%23111111%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 4 3, default;
+}
+
+.withRulers {
+  top: 24px;
+  left: 24px;
+}
+
+.content {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  overflow: visible;
+}
+
+.hand,
+.hand * {
+  cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M9%2012V5.5a1.25%201.25%200%200%201%202.5%200V11m0-5.5V4.25a1.25%201.25%200%200%201%202.5%200V11m0-5.25a1.25%201.25%200%200%201%202.5%200V12m0-4.25a1.25%201.25%200%200%201%202.5%200v6.5c0%203.6-2.7%206.25-6.25%206.25h-.5c-2.5%200-4.3-1.2-5.6-3.4l-2-3.4a1.25%201.25%200%200%201%202.15-1.25L9%2014.5%22%20fill%3D%22%23111111%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 12 12, grab !important;
+}
+
+.grabbing,
+.grabbing * {
+  cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.5%2011V8.5a1.25%201.25%200%200%201%202.5%200V11m0-2.5V7.75a1.25%201.25%200%200%201%202.5%200V11m0-2.5a1.25%201.25%200%200%201%202.5%200V11m0-1.5a1.25%201.25%200%200%201%202.5%200v4.75c0%203.3-2.5%205.75-5.75%205.75h-.5c-2.3%200-4-1.1-5.2-3.1l-1.6-2.7a1.25%201.25%200%200%201%202.1-1.2L8.5%2014%22%20fill%3D%22%23111111%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 12 12, grabbing !important;
+}
+
+.textTool,
+.textTool :global(.doory-canvas) {
+  cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M7%205h6M10%205v14M7%2019h6%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M7%205h6M10%205v14M7%2019h6%22%20stroke%3D%22%23111111%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") 10 12, text;
+}
+
+.dropHint {
+  position: absolute;
+  inset: 12px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--color-brand);
+  border-radius: var(--radius-xl);
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+  font: 600 var(--text-base) / 1.4 var(--font-sans);
+  pointer-events: none;
+  z-index: 5;
+}
